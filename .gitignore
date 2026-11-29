@@ -1,0 +1,3 @@
+# Mengabaikan semua gambar di folder uploads
+/uploads/*
+!.gitignore
