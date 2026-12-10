@@ -31,21 +31,20 @@ if ($action === 'proses_register' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama = $_POST['nama'];
     $email = $_POST['email'];
     $peran = $_POST['peran'];
-    
+
     // Hash password
     $pass_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
     // Cek apakah email sudah ada di database
     $stmt = $db->getPdo()->prepare("SELECT * FROM pengguna WHERE email = ?");
     $stmt->execute([$email]);
-    
+
     if ($stmt->fetch()) {
         // JIKA EMAIL SUDAH ADA:
         $error_register = "Email sudah terdaftar! Silakan gunakan email lain atau login.";
-        
+
         // PENTING: Ubah action menjadi 'register' agar halaman tetap di form daftar
-        $action = 'register'; 
-        
+        $action = 'register';
     } else {
         // JIKA EMAIL BELUM ADA (Proses Simpan):
         $dataUser = [
@@ -54,7 +53,7 @@ if ($action === 'proses_register' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             'password' => $pass_hash,
             'peran' => $peran
         ];
-        
+
         if ($db->simpanPengguna($dataUser)) {
             header("Location: index.php?registered=1");
             exit;
@@ -163,7 +162,7 @@ if ($action === 'ubah_status' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php else: ?>
             <!-- HALAMAN LOGIN -->
             <div class="login-container">
-                <h2>Login Sistem</h2>
+                <h2>Login Sistem - SIPADU <?= date('Y') ?></h2>
                 <?php if (isset($error)) echo "<p class='error'>$error</p>"; ?>
                 <?php if (isset($_GET['registered'])) echo "<p style='color:green; font-size:14px; font-weight:bold;'>Pendaftaran Berhasil! Silakan Login.</p>"; ?>
                 <form method="POST" action="index.php?action=login">
